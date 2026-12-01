@@ -1,4 +1,5 @@
 
+import re
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
@@ -15,6 +16,8 @@ class RegistroSerializer(serializers.ModelSerializer):
         validators=[validate_password]
     )
 
+    username = serializers.CharField(read_only=True)
+
     class Meta:
         model = Usuario
         fields = [
@@ -25,11 +28,30 @@ class RegistroSerializer(serializers.ModelSerializer):
             'first_name',
             'last_name'
         ]
-        read_only_fields = ['id']
+        read_only_fields = ['id', 'username']
 
     def create(self, validated_data):
+
+        # Generar el nombre de usuario a partir del correo
+        correo = validated_data['email']
+        nombre_base = correo.split('@')[0].lower()
+
+        # Reemplazar caracteres no permitidos
+        nombre_base = re.sub(r'[^\w.@+-]', '_', nombre_base)
+
+        if not nombre_base:
+            nombre_base = 'usuario'
+
+        # Evitar nombres de usuario repetidos
+        username = nombre_base
+        contador = 1
+
+        while Usuario.objects.filter(username=username).exists():
+            username = f'{nombre_base}{contador}'
+            contador += 1
+
         usuario = Usuario.objects.create_user(
-            username=validated_data['username'],
+            username=username,
             email=validated_data['email'],
             password=validated_data['password'],
             first_name=validated_data.get('first_name', ''),
@@ -57,6 +79,7 @@ class PerfilSerializer(serializers.ModelSerializer):
             'username',
             'rol'
         ]
+
 
 class AdminUsuarioSerializer(serializers.ModelSerializer):
 
