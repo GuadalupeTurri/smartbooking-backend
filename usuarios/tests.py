@@ -25,7 +25,6 @@ class UsuarioAPITests(APITestCase):
         respuesta = self.client.post(
             '/api/usuarios/registro/',
             {
-                'username': 'nuevo_usuario',
                 'email': 'nuevo@gmail.com',
                 'password': 'NuevaPrueba123!'
             },
@@ -38,7 +37,7 @@ class UsuarioAPITests(APITestCase):
         )
 
         self.assertTrue(
-            Usuario.objects.filter(username='nuevo_usuario').exists()
+            Usuario.objects.filter(username='nuevo').exists()
         )
 
     def test_usuario_comun_no_puede_listar_usuarios(self):
@@ -68,3 +67,4 @@ class UsuarioAPITests(APITestCase):
             respuesta.status_code,
             status.HTTP_401_UNAUTHORIZED
         )
+
