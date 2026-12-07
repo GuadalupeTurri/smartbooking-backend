@@ -10,9 +10,8 @@ from datetime import timedelta
 
 from dotenv import load_dotenv
 import dj_database_url
-import pymysql
 
-pymysql.install_as_MySQLdb()
+
 
 from django.core.exceptions import ValidationError
 
