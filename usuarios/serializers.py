@@ -1,5 +1,4 @@
 
-
 import re
 
 from django.contrib.auth import get_user_model
@@ -36,17 +35,14 @@ class RegistroSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
 
-        # Generar el nombre de usuario a partir del correo
         correo = validated_data['email']
         nombre_base = correo.split('@')[0].lower()
 
-        # Reemplazar caracteres no permitidos
         nombre_base = re.sub(r'[^\w.@+-]', '_', nombre_base)
 
         if not nombre_base:
             nombre_base = 'usuario'
 
-        # Evitar nombres de usuario repetidos
         username = nombre_base
         contador = 1
 
@@ -68,8 +64,11 @@ class RegistroSerializer(serializers.ModelSerializer):
 
 class LoginSerializer(TokenObtainPairSerializer):
 
-    username = serializers.CharField(required=False)
-    email = serializers.EmailField()
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields.pop('username', None)
+        self.fields['email'] = serializers.EmailField()
 
     def validate(self, attrs):
 
