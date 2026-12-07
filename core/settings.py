@@ -24,6 +24,12 @@ ALLOWED_HOSTS = os.getenv(
     'localhost'
 ).split(',')
 
+CSRF_TRUSTED_ORIGINS = [
+    'https://smartbooking-backend-production.up.railway.app',
+]
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
 
 # Application definition
 
