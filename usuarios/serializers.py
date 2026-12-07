@@ -1,9 +1,13 @@
 
+
 import re
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
+
 from rest_framework import serializers
+
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 
 Usuario = get_user_model()
@@ -62,6 +66,27 @@ class RegistroSerializer(serializers.ModelSerializer):
         return usuario
 
 
+class LoginSerializer(TokenObtainPairSerializer):
+
+    username = serializers.CharField(required=False)
+    email = serializers.EmailField()
+
+    def validate(self, attrs):
+
+        correo = attrs.pop('email')
+
+        try:
+            usuario = Usuario.objects.get(email__iexact=correo)
+        except Usuario.DoesNotExist:
+            raise serializers.ValidationError(
+                'Correo electrónico o contraseña incorrectos.'
+            )
+
+        attrs['username'] = usuario.username
+
+        return super().validate(attrs)
+
+
 class PerfilSerializer(serializers.ModelSerializer):
 
     class Meta:
@@ -94,6 +119,3 @@ class AdminUsuarioSerializer(serializers.ModelSerializer):
             'rol',
             'is_active'
         ]
-        read_only_fields = ['id']
-
-
