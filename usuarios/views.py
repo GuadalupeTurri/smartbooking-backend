@@ -23,6 +23,7 @@ Usuario = get_user_model()
 
 
 class SoloAdministrador(BasePermission):
+
     def has_permission(self, request, view):
         usuario = request.user
 
@@ -36,10 +37,13 @@ class SoloAdministrador(BasePermission):
 
 
 class RegistroView(generics.CreateAPIView):
+
     serializer_class = RegistroSerializer
     permission_classes = [AllowAny]
 
+
 class LoginView(APIView):
+
     permission_classes = [AllowAny]
 
     def post(self, request):
@@ -53,6 +57,7 @@ class LoginView(APIView):
 
 
 class PerfilView(generics.RetrieveUpdateAPIView):
+
     serializer_class = PerfilSerializer
     permission_classes = [IsAuthenticated]
 
@@ -61,6 +66,7 @@ class PerfilView(generics.RetrieveUpdateAPIView):
 
 
 class LogoutView(APIView):
+
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
@@ -95,16 +101,33 @@ class LogoutView(APIView):
 
 
 class AdminUsuarioViewSet(viewsets.ModelViewSet):
+
     queryset = Usuario.objects.all().order_by('id')
     serializer_class = AdminUsuarioSerializer
     permission_classes = [IsAuthenticated, SoloAdministrador]
 
+    def perform_update(self, serializer):
+
+        instancia = serializer.instance
+
+        campos_protegidos = {'rol', 'is_active'}
+
+        if (
+            instancia.pk == self.request.user.pk
+            and campos_protegidos.intersection(serializer.validated_data)
+        ):
+            raise PermissionDenied(
+                'No podés modificar tu propio rol o estado.'
+            )
+
+        serializer.save()
+
     def perform_destroy(self, instance):
+
         if instance.pk == self.request.user.pk:
             raise PermissionDenied(
                 'No podés eliminar tu propia cuenta de administrador.'
             )
 
         instance.delete()
-
 
