@@ -1,4 +1,5 @@
 
+
 import copy
 
 from django.core.exceptions import ValidationError as DjangoValidationError
@@ -31,6 +32,7 @@ class ReservaSerializer(serializers.ModelSerializer):
             'sala',
             'fecha_inicio',
             'fecha_fin',
+            'motivo',
             'estado',
             'creada'
         ]
@@ -40,6 +42,13 @@ class ReservaSerializer(serializers.ModelSerializer):
             'estado',
             'creada'
         ]
+
+    def validate_motivo(self, value):
+        if not value or not value.strip():
+            raise serializers.ValidationError(
+                'El motivo de la reserva es obligatorio.'
+            )
+        return value.strip()
 
     def validate(self, attrs):
         if self.instance:
@@ -58,4 +67,3 @@ class ReservaSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(error.messages)
 
         return attrs
-

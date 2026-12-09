@@ -35,6 +35,7 @@ class Reserva(models.Model):
 
     fecha_inicio = models.DateTimeField()
     fecha_fin = models.DateTimeField()
+    motivo = models.CharField(max_length=500, default='')
 
     estado = models.CharField(
         max_length=12,

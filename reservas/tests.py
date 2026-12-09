@@ -32,7 +32,8 @@ class ReservaModelTests(TestCase):
             usuario=self.usuario,
             sala=self.sala,
             fecha_inicio=self.inicio,
-            fecha_fin=self.fin
+            fecha_fin=self.fin,
+            motivo='Reunión de trabajo'
         )
 
         reserva.full_clean()
@@ -42,7 +43,8 @@ class ReservaModelTests(TestCase):
             usuario=self.usuario,
             sala=self.sala,
             fecha_inicio=timezone.now() - timedelta(days=1),
-            fecha_fin=timezone.now() - timedelta(hours=23)
+            fecha_fin=timezone.now() - timedelta(hours=23),
+            motivo='Reunión de trabajo'
         )
 
         with self.assertRaises(ValidationError):
@@ -53,7 +55,8 @@ class ReservaModelTests(TestCase):
             usuario=self.usuario,
             sala=self.sala,
             fecha_inicio=self.inicio,
-            fecha_fin=self.inicio - timedelta(minutes=30)
+            fecha_fin=self.inicio - timedelta(minutes=30),
+            motivo='Reunión de trabajo'
         )
 
         with self.assertRaises(ValidationError):
@@ -64,16 +67,17 @@ class ReservaModelTests(TestCase):
             usuario=self.usuario,
             sala=self.sala,
             fecha_inicio=self.inicio,
-            fecha_fin=self.fin
+            fecha_fin=self.fin,
+            motivo='Primera reunión'
         )
 
         segunda_reserva = Reserva(
             usuario=self.usuario,
             sala=self.sala,
             fecha_inicio=self.inicio + timedelta(minutes=30),
-            fecha_fin=self.fin + timedelta(minutes=30)
+            fecha_fin=self.fin + timedelta(minutes=30),
+            motivo='Segunda reunión'
         )
 
         with self.assertRaises(ValidationError):
             segunda_reserva.full_clean()
-
