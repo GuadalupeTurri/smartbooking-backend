@@ -32,36 +32,23 @@ class ReservaViewSet(viewsets.ModelViewSet):
         ).order_by('-creada')
 
     def perform_create(self, serializer):
-        if self.es_administrador():
-            raise PermissionDenied(
-                'El administrador no puede crear reservas.'
-            )
-
         serializer.save(usuario=self.request.user)
 
     def perform_update(self, serializer):
-        if self.es_administrador():
-            raise PermissionDenied(
-                'El administrador no puede modificar reservas.'
-            )
-
-        if serializer.instance.usuario != self.request.user:
-            raise PermissionDenied(
-                'No podés modificar una reserva de otro usuario.'
-            )
+        if not self.es_administrador():
+            if serializer.instance.usuario != self.request.user:
+                raise PermissionDenied(
+                    'No podés modificar una reserva de otro usuario.'
+                )
 
         serializer.save()
 
     def perform_destroy(self, instance):
-        if self.es_administrador():
-            raise PermissionDenied(
-                'El administrador no puede cancelar reservas.'
-            )
-
-        if instance.usuario != self.request.user:
-            raise PermissionDenied(
-                'No podés cancelar una reserva de otro usuario.'
-            )
+        if not self.es_administrador():
+            if instance.usuario != self.request.user:
+                raise PermissionDenied(
+                    'No podés cancelar una reserva de otro usuario.'
+                )
 
         instance.estado = Reserva.Estado.CANCELADA
         instance.save(update_fields=['estado'])
