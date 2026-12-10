@@ -1,0 +1,859 @@
+﻿{
+    "info":  {
+                 "_postman_id":  "4a9c7a8e-b7b8-49f0-8ba5-c319016c7cca",
+                 "name":  "SmartBooking - Pruebas API",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+                 "_exporter_id":  "60407180",
+                 "_collection_link":  "https://go.postman.co/collection/60407180-4a9c7a8e-b7b8-49f0-8ba5-c319016c7cca?source=collection_link"
+             },
+    "item":  [
+                 {
+                     "name":  "Autenticacion - Iniciar sesion administrador",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"email\":\"genna@gmail.com\",\"password\":\"{{admin_password}}\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "https://smartbooking-backend-production.up.railway.app/api/usuarios/login/",
+                                                 "protocol":  "https",
+                                                 "host":  [
+                                                              "smartbooking-backend-production",
+                                                              "up",
+                                                              "railway",
+                                                              "app"
+                                                          ],
+                                                 "port":  null,
+                                                 "path":  [
+                                                              "api",
+                                                              "usuarios",
+                                                              "login",
+                                                              ""
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\"Login administrador correcto\", function () { pm.response.to.have.status(200); });",
+                                                                   "const r = pm.response.json();",
+                                                                   "pm.collectionVariables.set(\"admin_access\", r.access);",
+                                                                   "pm.collectionVariables.set(\"admin_refresh\", r.refresh);"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Usuarios - Registrar usuario de prueba",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"email\":\"{{usuario_email}}\",\"password\":\"{{usuario_password}}\",\"first_name\":\"Usuario\",\"last_name\":\"Prueba\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "https://smartbooking-backend-production.up.railway.app/api/usuarios/registro/",
+                                                 "protocol":  "https",
+                                                 "host":  [
+                                                              "smartbooking-backend-production",
+                                                              "up",
+                                                              "railway",
+                                                              "app"
+                                                          ],
+                                                 "port":  null,
+                                                 "path":  [
+                                                              "api",
+                                                              "usuarios",
+                                                              "registro",
+                                                              ""
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.collectionVariables.set(\"usuario_email\", \"newman_\" + Date.now() + \"_\" + Math.floor(Math.random()*10000) + \"@prueba.com\");"
+                                                               ],
+                                                      "type":  "text"
+                                                  },
+                                       "listen":  "prerequest"
+                                   },
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Registro de usuario correcto\u0027, function () { pm.expect(pm.response.code).to.eql(201); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Autenticacion - iniciar sesion usuario de prueba",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"email\":\"{{usuario_email}}\",\"password\":\"{{usuario_password}}\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "https://smartbooking-backend-production.up.railway.app/api/usuarios/login/",
+                                                 "protocol":  "https",
+                                                 "host":  [
+                                                              "smartbooking-backend-production",
+                                                              "up",
+                                                              "railway",
+                                                              "app"
+                                                          ],
+                                                 "port":  null,
+                                                 "path":  [
+                                                              "api",
+                                                              "usuarios",
+                                                              "login",
+                                                              ""
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\"Login usuario correcto\", function () { pm.response.to.have.status(200); });",
+                                                                   "const r = pm.response.json();",
+                                                                   "pm.collectionVariables.set(\"user_access\", r.access);",
+                                                                   "pm.collectionVariables.set(\"user_refresh\", r.refresh);"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Reservas - fin anterior al inicio",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{user_access}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "POST",
+                                     "header":  [
+
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\r\n    \"fecha_inicio\":  \"2026-12-15T12:45:29-03:00\",\r\n    \"sala\":  1,\r\n    \"fecha_fin\":  \"2026-12-15T12:15:29-03:00\"\r\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "https://smartbooking-backend-production.up.railway.app/api/reservas/",
+                                                 "protocol":  "https",
+                                                 "host":  [
+                                                              "smartbooking-backend-production",
+                                                              "up",
+                                                              "railway",
+                                                              "app"
+                                                          ],
+                                                 "port":  null,
+                                                 "path":  [
+                                                              "api",
+                                                              "reservas",
+                                                              ""
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Rechaza fin anterior al inicio\u0027, function () { pm.expect(pm.response.code).to.eql(400); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Reservas - listar mis reservas",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{user_access}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "https://smartbooking-backend-production.up.railway.app/api/reservas/",
+                                                 "protocol":  "https",
+                                                 "host":  [
+                                                              "smartbooking-backend-production",
+                                                              "up",
+                                                              "railway",
+                                                              "app"
+                                                          ],
+                                                 "port":  null,
+                                                 "path":  [
+                                                              "api",
+                                                              "reservas",
+                                                              ""
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Lista reservas del usuario\u0027, function () { pm.expect(pm.response.code).to.eql(200); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Reservas - rechazar fecha pasada",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{user_access}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "POST",
+                                     "header":  [
+
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"sala\":1,\"fecha_inicio\":\"2026-12-01T10:00:00-03:00\",\"fecha_fin\":\"2026-12-01T11:00:00-03:00\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "https://smartbooking-backend-production.up.railway.app/api/reservas/",
+                                                 "protocol":  "https",
+                                                 "host":  [
+                                                              "smartbooking-backend-production",
+                                                              "up",
+                                                              "railway",
+                                                              "app"
+                                                          ],
+                                                 "port":  null,
+                                                 "path":  [
+                                                              "api",
+                                                              "reservas",
+                                                              ""
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Rechaza fecha pasada\u0027, function () { pm.expect(pm.response.code).to.eql(400); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Usuarios - registrar segundo usuario",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"email\":\"{{usuario2_email}}\",\"password\":\"{{usuario2_password}}\",\"first_name\":\"Segundo\",\"last_name\":\"Usuario\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "https://smartbooking-backend-production.up.railway.app/api/usuarios/registro/",
+                                                 "protocol":  "https",
+                                                 "host":  [
+                                                              "smartbooking-backend-production",
+                                                              "up",
+                                                              "railway",
+                                                              "app"
+                                                          ],
+                                                 "port":  null,
+                                                 "path":  [
+                                                              "api",
+                                                              "usuarios",
+                                                              "registro",
+                                                              ""
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.collectionVariables.set(\"usuario2_email\", \"newman2_\" + Date.now() + \"_\" + Math.floor(Math.random()*10000) + \"@prueba.com\");"
+                                                               ],
+                                                      "type":  "text"
+                                                  },
+                                       "listen":  "prerequest"
+                                   },
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Registra segundo usuario\u0027, function () { pm.expect(pm.response.code).to.eql(201); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Reservas - consultar mis reservas",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{user_access}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "https://smartbooking-backend-production.up.railway.app/api/reservas/"
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Consulta reservas\u0027, function () { pm.expect(pm.response.code).to.eql(200); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Administracion - Listar usuarios",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{admin_access}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "https://smartbooking-backend-production.up.railway.app/api/usuarios/admin/usuarios/",
+                                                 "protocol":  "https",
+                                                 "host":  [
+                                                              "smartbooking-backend-production",
+                                                              "up",
+                                                              "railway",
+                                                              "app"
+                                                          ],
+                                                 "port":  null,
+                                                 "path":  [
+                                                              "api",
+                                                              "usuarios",
+                                                              "admin",
+                                                              "usuarios",
+                                                              ""
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Administrador lista usuarios\u0027, function () { pm.expect(pm.response.code).to.eql(200); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Seguridad - usuario comun bloqueado",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{user_access}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "https://smartbooking-backend-production.up.railway.app/api/usuarios/admin/usuarios/",
+                                                 "protocol":  "https",
+                                                 "host":  [
+                                                              "smartbooking-backend-production",
+                                                              "up",
+                                                              "railway",
+                                                              "app"
+                                                          ],
+                                                 "port":  null,
+                                                 "path":  [
+                                                              "api",
+                                                              "usuarios",
+                                                              "admin",
+                                                              "usuarios",
+                                                              ""
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Usuario comun bloqueado de administracion\u0027, function () { pm.expect(pm.response.code).to.eql(403); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Seguridad - acceso sin autenticacion",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "noauth"
+                                              },
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "https://smartbooking-backend-production.up.railway.app/api/usuarios/admin/usuarios/",
+                                                 "protocol":  "https",
+                                                 "host":  [
+                                                              "smartbooking-backend-production",
+                                                              "up",
+                                                              "railway",
+                                                              "app"
+                                                          ],
+                                                 "port":  null,
+                                                 "path":  [
+                                                              "api",
+                                                              "usuarios",
+                                                              "admin",
+                                                              "usuarios",
+                                                              ""
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Rechaza acceso sin autenticacion\u0027, function () { pm.expect(pm.response.code).to.eql(401); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Autenticacion - Renovar token",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\r\n  \"refresh\": \"{{admin_refresh}}\"\r\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "https://smartbooking-backend-production.up.railway.app/api/usuarios/token/refresh/",
+                                                 "protocol":  "https",
+                                                 "host":  [
+                                                              "smartbooking-backend-production",
+                                                              "up",
+                                                              "railway",
+                                                              "app"
+                                                          ],
+                                                 "port":  null,
+                                                 "path":  [
+                                                              "api",
+                                                              "usuarios",
+                                                              "token",
+                                                              "refresh",
+                                                              ""
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\"Renueva token\", function () { pm.response.to.have.status(200); });",
+                                                                   "const r = pm.response.json();",
+                                                                   "if (r.refresh) { pm.collectionVariables.set(\"admin_refresh\", r.refresh); }"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Salas - Listar salas disponibles",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{user_access}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "https://smartbooking-backend-production.up.railway.app/api/salas/",
+                                                 "protocol":  "https",
+                                                 "host":  [
+                                                              "smartbooking-backend-production",
+                                                              "up",
+                                                              "railway",
+                                                              "app"
+                                                          ],
+                                                 "port":  null,
+                                                 "path":  [
+                                                              "api",
+                                                              "salas",
+                                                              ""
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Lista salas\u0027, function () { pm.expect(pm.response.code).to.eql(200); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Seguridad - impedir cerrar sesion ajena",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{user_access}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "POST",
+                                     "header":  [
+
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"refresh\":\"{{admin_refresh}}\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "https://smartbooking-backend-production.up.railway.app/api/usuarios/logout/",
+                                                 "protocol":  "https",
+                                                 "host":  [
+                                                              "smartbooking-backend-production",
+                                                              "up",
+                                                              "railway",
+                                                              "app"
+                                                          ],
+                                                 "port":  null,
+                                                 "path":  [
+                                                              "api",
+                                                              "usuarios",
+                                                              "logout",
+                                                              ""
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Impide cerrar sesion ajena\u0027, function () { pm.expect(pm.response.code).to.eql(403); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "Autenticacion - Cerrar Sesion",
+                     "request":  {
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{admin_access}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              },
+                                     "method":  "POST",
+                                     "header":  [
+
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"refresh\":\"{{admin_refresh}}\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "https://smartbooking-backend-production.up.railway.app/api/usuarios/logout/",
+                                                 "protocol":  "https",
+                                                 "host":  [
+                                                              "smartbooking-backend-production",
+                                                              "up",
+                                                              "railway",
+                                                              "app"
+                                                          ],
+                                                 "port":  null,
+                                                 "path":  [
+                                                              "api",
+                                                              "usuarios",
+                                                              "logout",
+                                                              ""
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Cierra sesion administrador\u0027, function () { pm.expect(pm.response.code).to.eql(200); });"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ]
+                 }
+             ],
+    "variable":  [
+                     {
+                         "key":  "json_web_token_0sae",
+                         "secret":  true
+                     },
+                     {
+                         "key":  "json_web_token_0rpx",
+                         "secret":  true
+                     },
+                     {
+                         "key":  "json_web_token_14ao",
+                         "secret":  true
+                     },
+                     {
+                         "key":  "json_web_token_0hl8",
+                         "secret":  true
+                     },
+                     {
+                         "key":  "json_web_token_0fma",
+                         "secret":  true
+                     },
+                     {
+                         "key":  "json_web_token_1cxg",
+                         "secret":  true
+                     },
+                     {
+                         "key":  "json_web_token_0o9y",
+                         "secret":  true
+                     },
+                     {
+                         "key":  "json_web_token_1a51",
+                         "secret":  true
+                     },
+                     {
+                         "key":  "json_web_token_15yr",
+                         "secret":  true
+                     },
+                     {
+                         "key":  "admin_password",
+                         "secret":  true
+                     },
+                     {
+                         "key":  "usuario_password",
+                         "secret":  true
+                     },
+                     {
+                         "key":  "admin_access",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "admin_refresh",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "usuario_email",
+                         "type":  "string",
+                         "value":  "newman_20261208125414@prueba.com"
+                     },
+                     {
+                         "key":  "usuario2_email",
+                         "type":  "string",
+                         "value":  "newman2_20261208125414@prueba.com"
+                     }
+                 ]
+}
