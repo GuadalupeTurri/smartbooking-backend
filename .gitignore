@@ -6,3 +6,5 @@ local_settings.py
 db.sqlite3
 .idea/
 .vscode/
+
+documentacion/evidencias/SmartBooking_Railway.postman_environment.json
